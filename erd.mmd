@@ -1,0 +1,73 @@
+erDiagram
+    USERS {
+      INT id PK
+      VARCHAR username
+      VARCHAR password
+      VARCHAR role
+    }
+
+    SETTINGS {
+      VARCHAR setting_key PK
+      TEXT setting_value
+    }
+
+    OFFICIALS {
+      INT id PK
+      VARCHAR name
+      VARCHAR role
+      VARCHAR phone
+    }
+
+    TEAMS {
+      INT id PK
+      VARCHAR name
+      VARCHAR home_ground
+      INT created_by FK
+      VARCHAR coach
+      VARCHAR founded_year
+      LONGTEXT logo_data
+      LONGTEXT roster_pdf_data
+      VARCHAR roster_pdf_name
+    }
+
+    PLAYERS {
+      INT id PK
+      VARCHAR full_name
+      INT age
+      VARCHAR position
+      VARCHAR jersey_number
+      INT goals
+      INT team_id FK
+      VARCHAR first_name
+      VARCHAR last_name
+    }
+
+    MATCHES {
+      INT id PK
+      INT home_team_id FK
+      INT away_team_id FK
+      INT home_score
+      INT away_score
+      TINYINT played
+      INT round
+      DATE fixture_date
+      DATETIME match_datetime
+      VARCHAR location
+      VARCHAR status
+      JSON official_ids
+    }
+
+    PLAYER_MATCH_STATS {
+      INT id PK
+      INT match_id FK
+      INT player_id FK
+      INT goals
+    }
+
+    USERS ||--o{ TEAMS : creates
+    TEAMS ||--o{ PLAYERS : has
+    TEAMS ||--o{ MATCHES : home_team
+    TEAMS ||--o{ MATCHES : away_team
+    MATCHES ||--o{ PLAYER_MATCH_STATS : has
+    PLAYERS ||--o{ PLAYER_MATCH_STATS : scores_in
+    OFFICIALS }o..o{ MATCHES : officiates

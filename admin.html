@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+  <div class="admin-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>League Admin</h2>
+      </div>
+      <ul>
+        <li><button class="nav-link" data-section="dashboard">Dashboard</button></li>
+        <li><button class="nav-link" data-section="teams">Teams</button></li>
+        <li><button class="nav-link" data-section="players">Players</button></li>
+        <li><button class="nav-link" data-section="officials">Officials</button></li>
+        <li><button class="nav-link" data-section="fixtures">Fixtures</button></li>
+        <li><button class="nav-link" data-section="standings">Standings</button></li>
+        <li><button class="nav-link" data-section="topscorers">Top Scorers</button></li>
+        <li><button class="nav-link" data-section="database">Database</button></li>
+      </ul>
+      <button id="logoutBtn">Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <div class="top-bar">
+        <h1 id="page-title">Dashboard</h1>
+        <div id="saveStatus" class="save-status">Not saved</div>
+      </div>
+
+      <section id="dashboard" class="content-section">
+        <div class="season-block">
+          <h2>Season</h2>
+          <form id="seasonForm" class="form-grid">
+            <input id="seasonName" placeholder="Season (e.g., 2026/2027)" required>
+            <button type="submit">Save Season</button>
+          </form>
+          <p id="seasonDisplay">Current season: -</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Teams</h3>
+            <p id="total-teams">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Total Players</h3>
+            <p id="total-players">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Upcoming Matches</h3>
+            <p id="upcoming-matches">0</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="teams" class="content-section" style="display:none;">
+        <h2>Register New Team</h2>
+        <form id="registerTeamForm" class="form-grid">
+          <input id="newTeamName" placeholder="Team Name" required>
+          <input id="newTeamCoach" placeholder="Coach" required>
+          <input id="newTeamHomeGround" placeholder="Home Ground" required>
+          <input id="newTeamFoundedYear" placeholder="Founded Year" required>
+          <label for="newTeamLogoFile">Logo</label>
+          <input id="newTeamLogoFile" type="file" accept="image/*">
+          <button type="submit">Add Team</button>
+        </form>
+
+        <h3>Teams List</h3>
+        <table id="teamsTable">
+          <thead>
+            <tr>
+              <th>Logo</th>
+              <th>Team</th>
+              <th>Coach</th>
+              <th>Home Ground</th>
+              <th>Founded</th>
+              <th>Players</th>
+              <th>Roster PDF</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="players" class="content-section" style="display:none;">
+        <h2>Players</h2>
+        <div class="filter-row">
+          <label for="playerTeamFilter">Filter by team</label>
+          <select id="playerTeamFilter"></select>
+        </div>
+        <h3>Register Player</h3>
+        <div id="playerEditBanner" class="edit-banner" style="display:none;">
+          Editing player: <span id="playerEditName"></span>
+          <button type="button" id="cancelPlayerEditBtn">Cancel</button>
+        </div>
+        <form id="registerPlayerForm" class="form-grid">
+          <select id="playerTeam" required></select>
+          <input id="playerName" placeholder="Player Name" required>
+          <input id="playerAge" type="number" placeholder="Age" required>
+          <input id="playerPosition" placeholder="Position" required>
+          <input id="playerJerseyNumber" placeholder="Jersey Number" required>
+          <label for="teamListFile">Teamlist</label>
+          <input id="teamListFile" type="file" accept="application/pdf">
+          <button type="submit">Add Player</button>
+        </form>
+        <p>Use the Edit button to load a player into the registration form and update details.</p>
+        <table id="playersTable">
+          <thead>
+            <tr>
+              <th>Player</th>
+              <th>Team</th>
+              <th>Position</th>
+              <th>Jersey</th>
+              <th>Goals</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="officials" class="content-section" style="display:none;">
+        <h2>Officials</h2>
+        <form id="registerOfficialForm" class="form-grid">
+          <input id="officialName" placeholder="Full Name" required>
+          <input id="officialRole" placeholder="Role (Referee/Umpire/etc.)" required>
+          <input id="officialPhone" placeholder="Phone" required>
+          <button type="submit">Add Official</button>
+        </form>
+
+        <h3>Officials List</h3>
+        <table id="officialsTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Phone</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="fixtures" class="content-section" style="display:none;">
+        <h2>Fixtures Management</h2>
+        <button id="generateFixturesBtn">Auto-Generate Fixtures</button>
+
+        <h3>Update Match Results</h3>
+        <form id="updateMatchForm" class="form-grid">
+          <div class="field">
+            <label for="matchId">Match ID</label>
+            <select id="matchId" required></select>
+          </div>
+          <div class="field">
+            <label for="scoreTeam1">Team 1 Score</label>
+            <input id="scoreTeam1" type="number" min="0" placeholder="Score Team 1" required>
+          </div>
+          <div class="field">
+            <label for="scoreTeam2">Team 2 Score</label>
+            <input id="scoreTeam2" type="number" min="0" placeholder="Score Team 2" required>
+          </div>
+          <div class="scorer-picker">
+            <label for="team1Scorers">Team 1 scorers</label>
+            <div class="scorer-row">
+              <select id="team1Scorers" aria-label="Team 1 scorers"></select>
+              <button type="button" id="addTeam1Scorer">Add</button>
+            </div>
+            <div id="team1ScorerList" class="scorer-list">No scorers added yet.</div>
+          </div>
+          <div class="scorer-picker">
+            <label for="team2Scorers">Team 2 scorers</label>
+            <div class="scorer-row">
+              <select id="team2Scorers" aria-label="Team 2 scorers"></select>
+              <button type="button" id="addTeam2Scorer">Add</button>
+            </div>
+            <div id="team2ScorerList" class="scorer-list">No scorers added yet.</div>
+          </div>
+          <button type="submit">Update Result</button>
+        </form>
+        <p>Select a scorer and click Add. You can add the same player multiple times.</p>
+
+        <h3>Matches List</h3>
+        <table id="matchesTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Team 1</th>
+              <th>Team 2</th>
+              <th>Date & Time</th>
+              <th>Location</th>
+              <th>Officials</th>
+              <th>Score</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="standings" class="content-section" style="display:none;">
+        <h2>Standings</h2>
+        <table id="standingsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Team</th>
+              <th>P</th>
+              <th>W</th>
+              <th>D</th>
+              <th>L</th>
+              <th>GF</th>
+              <th>GA</th>
+              <th>GD</th>
+              <th>PTS</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="topscorers" class="content-section" style="display:none;">
+        <h2>Top Scorers</h2>
+        <table id="topScorersTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Team</th>
+              <th>Goals</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="database" class="content-section" style="display:none;">
+        <div class="db-header">
+        <h2>Database (MySQL)</h2>
+        <button id="refreshDbBtn" type="button">Refresh</button>
+        </div>
+
+        <h3>Teams</h3>
+        <table id="dbTeamsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Team</th>
+              <th>Coach</th>
+              <th>Home Ground</th>
+              <th>Founded</th>
+              <th>Created By</th>
+              <th>Players</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <h3>Players</h3>
+        <table id="dbPlayersTable">
+          <thead>
+            <tr>
+              <th>Player</th>
+              <th>Team</th>
+              <th>Age</th>
+              <th>Position</th>
+              <th>Jersey</th>
+              <th>Goals</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <h3>Fixtures</h3>
+        <table id="dbFixturesTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Home Team</th>
+              <th>Away Team</th>
+              <th>Date & Time</th>
+              <th>Location</th>
+              <th>Score</th>
+              <th>Status</th>
+              <th>Round</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js?v=20260314"></script>
+</body>
+</html>

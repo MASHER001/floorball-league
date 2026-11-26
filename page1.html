@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLOORBALL LEAGUE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="public-page ticket-theme">
+  <header class="hero-ticket">
+    <div class="hero-strip">
+      <div class="brand-lockup">
+        <img src="background.png" class="brand-badge" alt="League Logo" />
+        <div>
+          <span class="brand-name">Floorball Champions League</span>
+          <span class="brand-tag">Premier competition hub</span>
+        </div>
+      </div>
+      <div class="season-tag">Season 2026/2027</div>
+    </div>
+
+    <div class="hero-core">
+      <div class="hero-content">
+        <h1>Professional fixtures, standings, and elite scoring charts.</h1>
+        <p>
+          Your league command center: verified match schedules, live standings, and team intelligence in one place.
+        </p>
+        <div class="hero-actions">
+          <button id="darkModeBtn" class="ghost-btn" type="button">Toggle Theme</button>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric">
+            <span class="metric-label">Live</span>
+            <span class="metric-value">League Portal</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Coverage</span>
+            <span class="metric-value">Fixtures + Results</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Focus</span>
+            <span class="metric-value">Top Scorers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="news-ticker">
+    <div class="ticker-label">Fixtures News</div>
+    <div id="fixturesTicker" class="ticker-track">Loading fixtures...</div>
+  </section>
+
+  <section class="control-band">
+    <div class="band-title">Quick Views</div>
+    <div class="band-actions">
+      <button class="band-btn" data-view="fixtures" type="button">Fixtures</button>
+      <button class="band-btn" data-view="standings" type="button">Standings</button>
+      <button class="band-btn" data-view="topscorers" type="button">Top Scorers</button>
+      <button class="band-btn" data-view="teams" type="button">Teams</button>
+      <button class="band-btn band-btn--accent" id="loginQuickBtn" type="button">Admin Login</button>
+    </div>
+  </section>
+
+  <main class="public-layout">
+    <section class="results-surface">
+      <div class="surface-head">
+        <div>
+          <p class="surface-kicker">League Data</p>
+          <h2 id="publicTitle">Fixtures</h2>
+        </div>
+        <div class="surface-actions"></div>
+      </div>
+      <div id="publicContent" class="surface-body"></div>
+    </section>
+
+    <aside class="login-rail">
+      <div class="login-card">
+        <h2>Admin Login</h2>
+        <form id="adminLoginForm">
+          <input type="text" id="adminUsername" placeholder="Admin Username" required />
+          <input type="password" id="adminPassword" placeholder="Admin Password" required />
+          <button type="submit" id="adminLoginBtn">Login</button>
+          <p id="adminLoginMessage"></p>
+        </form>
+      </div>
+      <div class="info-card">
+        <h3>League Office</h3>
+        <p>Secure access for match reporting, scheduling, and official assignments.</p>
+      </div>
+    </aside>
+  </main>
+
+  <section class="bottom-slideshow">
+    <div class="slideshow-container" id="slideshow">
+      <div class="mySlides fade">
+        <img src="action.png" alt="Floorball Action" />
+        <div class="caption">Floorball in action</div>
+      </div>
+      <div class="mySlides fade">
+        <img src="lifting.png" alt="Team with Trophy" />
+        <div class="caption">Team lifting the trophy</div>
+      </div>
+      <div class="mySlides fade">
+        <img src="trophy.png" alt="Medals and Awards" />
+        <div class="caption">Medals and awards</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>© 2026 Vikings Masha. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
